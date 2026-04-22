@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сила в доверии — Вебинар · CENTER•GAME</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=Manrope:wght@300;400;500;600;700&display=swap');
+:root{
+  --o:#F96F21;--od:rgba(249,111,33,.15);--og:rgba(249,111,33,.07);
+  --bk:#0B0B0F;--g1:#1C1C20;--g2:#141418;
+  --w:#fff;--w88:rgba(255,255,255,.88);--w55:rgba(255,255,255,.55);
+  --w15:rgba(255,255,255,.15);--w08:rgba(255,255,255,.08);--w04:rgba(255,255,255,.04);
+  --fd:'Unbounded',sans-serif;--fb:'Manrope',sans-serif;
+  --mw:1200px;--sd:80px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--w);font-family:var(--fb);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bk)}
+::-webkit-scrollbar-thumb{background:var(--o);border-radius:2px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .75s ease,transform .75s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.34s}.d4{transition-delay:.46s}.d5{transition-delay:.58s}
+section{position:relative;overflow:hidden}
+.wrap{max-width:var(--mw);margin:0 auto;padding:0 var(--sd)}
+.lbl{font-family:var(--fd);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--o);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.lbl::before{content:'';display:inline-block;width:24px;height:1px;background:var(--o)}
+h2.sh{font-family:var(--fd);font-size:clamp(32px,4vw,54px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:28px}
+h2.sh em{font-style:normal;color:var(--o)}
+.sub{font-size:17px;color:var(--w88);line-height:1.75;max-width:600px}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--w08),transparent)}
+
+/* NAV */
+.nav{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:10px}
+.nd{width:6px;height:6px;border-radius:50%;background:var(--w15);cursor:pointer;transition:all .3s}
+.nd:hover{background:var(--w55)}
+.nd.act{background:var(--o);height:22px;border-radius:3px}
+
+/* CANVAS */
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ─── COVER ─── */
+#cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px var(--sd) 100px;position:relative;z-index:1}
+.c-orb{position:absolute;border-radius:50%;filter:blur(130px);animation:fl 9s ease-in-out infinite}
+.c-orb1{width:700px;height:700px;right:-120px;top:-120px;background:radial-gradient(circle,rgba(249,111,33,.16) 0%,transparent 70%)}
+.c-orb2{width:500px;height:500px;left:-80px;bottom:-100px;background:radial-gradient(circle,rgba(249,111,33,.08) 0%,transparent 70%);animation-delay:-5s}
+@keyframes fl{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.06)}}
+.c-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 85% 80% at 60% 40%,black,transparent)}
+.c-inner{position:relative;z-index:2;max-width:var(--mw);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.c-eye{font-family:var(--fd);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--o);margin-bottom:36px;display:flex;align-items:center;gap:14px}
+.c-eye::before{content:'';width:40px;height:1px;background:var(--o);display:inline-block}
+.c-title{font-family:var(--fd);font-size:clamp(44px,5.5vw,78px);font-weight:900;line-height:.98;letter-spacing:-.04em;margin-bottom:36px}
+.c-title .ac{color:var(--o);display:block}
+.c-desc{font-size:18px;color:var(--w88);line-height:1.75;max-width:520px;margin-bottom:48px}
+.c-tags{display:flex;gap:10px;flex-wrap:wrap}
+.c-tag{padding:8px 18px;border:1px solid var(--w15);border-radius:40px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--w88);transition:border-color .3s}
+.c-tag:hover{border-color:var(--w55)}
+.c-tag.hi{border-color:var(--o);color:var(--o)}
+
+/* cover right — animated quote + bars */
+.c-right{display:flex;flex-direction:column;gap:20px}
+.c-kpi{padding:28px 32px;background:var(--g1);border-radius:18px;border:1px solid var(--w08);transition:border-color .3s}
+.c-kpi:hover{border-color:rgba(249,111,33,.35)}
+.c-kpi-label{font-size:11px;color:var(--w55);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.c-kpi-val{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:900;color:var(--o);line-height:1;margin-bottom:8px}
+.c-kpi-desc{font-size:13px;color:var(--w55);line-height:1.5}
+.c-kpi-bar{height:4px;background:var(--w08);border-radius:2px;margin-top:16px;overflow:hidden}
+.c-kpi-fill{height:100%;background:linear-gradient(90deg,var(--o),#FFB347);border-radius:2px;width:0;transition:width 1.8s cubic-bezier(.23,1,.32,1)}
+.c-arrow{display:flex;align-items:center;justify-content:center;color:var(--w15);font-size:20px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* cover bottom */
+.c-bot{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:20px var(--sd);border-top:1px solid var(--w08);display:flex;align-items:center;justify-content:space-between}
+.c-bot-brand{font-family:var(--fd);font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--o)}
+.c-bot-meta{font-size:12px;color:var(--w55);letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--o);display:inline-block;animation:pulse 2s infinite}
+
+/* scroll hint */
+.s-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10}
+.s-hint span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--w55)}
+.s-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--o),transparent);animation:sa 1.8s ease-in-out infinite}
+@keyframes sa{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.001%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ─── SECTIONS SHARED ─── */
+.sec{padding:120px var(--sd)}
+.sec-dark{background:var(--g1)}
+.sec-black{background:var(--bk)}
+.sec-g2{background:var(--g2)}
+
+/* 2-col grid */
+.two{max-width:var(--mw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+
+/* stat cards */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.stats2{grid-template-columns:repeat(2,1fr)}
+.sc{padding:22px 24px;background:var(--bk);border-radius:14px;border:1px solid var(--w15);transition:border-color .3s,transform .3s;cursor:default}
+.sec-dark .sc{background:rgba(255,255,255,.03);border-color:var(--w08)}
+.sc:hover{border-color:rgba(249,111,33,.45);transform:translateY(-4px)}
+.sc-num{font-family:var(--fd);font-size:clamp(20px,2.5vw,32px);font-weight:900;color:var(--o);line-height:1.1;margin-bottom:6px}
+.sc-desc{font-size:12px;color:var(--w88);line-height:1.55;margin-bottom:8px}
+.sc-src{font-size:10px;color:var(--w55);font-style:italic;border-top:1px solid var(--w08);padding-top:8px}
+
+/* quote */
+.qblock{padding:36px 40px;border-left:3px solid var(--o);background:var(--og);border-radius:0 14px 14px 0;margin-top:36px}
+.qt{font-family:var(--fd);font-size:17px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.qc{font-size:12px;color:var(--o);letter-spacing:.08em;text-transform:uppercase}
+.body-p{font-size:15px;color:var(--w88);line-height:1.8}
+.body-p+.body-p{margin-top:18px}
+
+/* ─── INTRO / INTERACTIVE ─── */
+#intro .inner{max-width:var(--mw);margin:0 auto}
+.comma-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:52px}
+.cg-card{padding:28px 28px 28px 32px;border-radius:16px;border:1px solid var(--w08);background:var(--g1);cursor:pointer;transition:all .35s;position:relative;overflow:hidden}
+.cg-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--o);transform:scaleY(0);transition:transform .35s}
+.cg-card:hover{border-color:rgba(249,111,33,.4);transform:translateY(-3px)}
+.cg-card:hover::before{transform:scaleY(1)}
+.cg-num{font-family:var(--fd);font-size:40px;font-weight:900;color:var(--w04);position:absolute;top:12px;right:18px;line-height:1}
+.cg-verdict{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--o);margin-bottom:10px;letter-spacing:.04em}
+.cg-title{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--w);margin-bottom:8px}
+.cg-text{font-size:13px;color:var(--w55);line-height:1.6}
+.cg-outcome{margin-top:14px;padding:12px 16px;background:rgba(249,111,33,.08);border-radius:8px;font-size:12px;color:var(--w88);line-height:1.55;border:1px solid rgba(249,111,33,.18)}
+.comma-conclusion{margin-top:32px;padding:32px 36px;background:var(--og);border:1px solid rgba(249,111,33,.25);border-radius:16px;font-size:15px;color:var(--w88);line-height:1.75}
+.comma-conclusion strong{color:var(--o)}
+
+/* ─── DEFINITION ─── */
+.def-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.dc{padding:28px 22px;background:var(--g1);border-radius:16px;border:1px solid var(--w08);position:relative;overflow:hidden;transition:border-color .3s,transform .35s}
+.dc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--o);transform:scaleX(0);transition:transform .4s}
+.dc:hover{border-color:rgba(249,111,33,.35);transform:translateY(-4px)}
+.dc:hover::after{transform:scaleX(1)}
+.dc.warn{border-color:rgba(249,111,33,.25);background:rgba(249,111,33,.04)}
+.dc-ico{font-size:30px;margin-bottom:16px}
+.dc-t{font-family:var(--fd);font-size:13px;font-weight:700;margin-bottom:10px}
+.dc-tx{font-size:12px;color:var(--w55);line-height:1.6}
+.dc-note{margin-top:14px;padding-top:14px;border-top:1px solid var(--w08);font-size:11px;color:var(--o);font-style:italic}
+
+/* equation */
+.eq-block{margin-top:52px;padding:44px;background:linear-gradient(135deg,rgba(249,111,33,.05),rgba(249,111,33,.1));border:1px solid rgba(249,111,33,.22);border-radius:22px;text-align:center}
+.eq-lbl{font-family:var(--fd);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--o);margin-bottom:22px}
+.eq-f{font-family:var(--fd);font-size:clamp(13px,2vw,22px);font-weight:900;color:var(--w);line-height:1.4;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.frac{display:inline-flex;flex-direction:column;align-items:center}
+.frac .fn{border-bottom:2px solid var(--o);padding-bottom:5px;font-size:clamp(11px,1.5vw,18px)}
+.frac .fd{padding-top:5px;color:rgba(249,111,33,.65);font-size:clamp(11px,1.5vw,18px)}
+.eq-note{margin-top:18px;font-size:14px;color:var(--w55)}
+
+/* approaches table */
+.appr-table{margin-top:40px;border-radius:16px;border:1px solid var(--w08);overflow:hidden}
+.appr-head{display:grid;grid-template-columns:1fr 1fr 1.5fr;background:rgba(249,111,33,.08);border-bottom:1px solid rgba(249,111,33,.2)}
+.appr-head div{padding:14px 20px;font-family:var(--fd);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--o)}
+.appr-row{display:grid;grid-template-columns:1fr 1fr 1.5fr;border-bottom:1px solid var(--w08)}
+.appr-row:last-child{border:none}
+.appr-row div{padding:18px 20px;font-size:13px;color:var(--w88);line-height:1.55;vertical-align:top}
+.appr-row div:first-child{font-weight:700;color:var(--w);border-right:1px solid var(--w08)}
+.appr-row div:nth-child(2){border-right:1px solid var(--w08);font-size:12px;color:var(--w55)}
+
+/* ─── CRISIS ─── */
+.crisis-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.cr-card{padding:32px 26px;background:var(--bk);border-radius:18px;border:1px solid var(--w08);transition:transform .3s;position:relative;overflow:hidden}
+.cr-card:hover{transform:translateY(-4px)}
+.cr-flag{font-family:var(--fd);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.cr-flag::before{content:'';width:14px;height:1px;background:var(--o)}
+.cr-big{font-family:var(--fd);font-size:clamp(46px,6vw,72px);font-weight:900;color:var(--o);line-height:.9;letter-spacing:-.04em;margin-bottom:12px}
+.cr-d{font-size:14px;color:var(--w88);line-height:1.6;margin-bottom:10px}
+.cr-s{font-size:10px;color:var(--w55);font-style:italic}
+.edelman-strip{margin-top:36px;padding:36px 40px;background:var(--bk);border-radius:18px;border:1px solid var(--w08);display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center}
+.ru-block{margin-top:36px;padding:40px;background:var(--bk);border-radius:18px;border:1px solid var(--w08)}
+.ru-h{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.ru-flag{width:34px;height:22px;border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.ru-flag div{flex:1}
+.ru-flag div:nth-child(1){background:#fff}
+.ru-flag div:nth-child(2){background:#0032A0}
+.ru-flag div:nth-child(3){background:#DA0011}
+.ru-title{font-family:var(--fd);font-size:16px;font-weight:700}
+.ru-note{font-size:12px;color:var(--w55);margin-top:4px}
+.ru-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* ─── MODELS ─── */
+.pyramid-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:52px}
+.pyr{width:100%;max-width:420px}
+.pl{padding:15px 20px;margin-bottom:7px;border-radius:10px;cursor:default;transition:transform .2s;text-align:center}
+.pl:hover{transform:scale(1.02)}
+.p5{background:rgba(249,111,33,.88);clip-path:polygon(8% 0%,92% 0%,100% 100%,0% 100%)}
+.p4{background:rgba(249,111,33,.68);clip-path:polygon(6% 0%,94% 0%,100% 100%,0% 100%)}
+.p3{background:rgba(249,111,33,.48);clip-path:polygon(4% 0%,96% 0%,100% 100%,0% 100%)}
+.p2{background:rgba(249,111,33,.32);clip-path:polygon(2% 0%,98% 0%,100% 100%,0% 100%)}
+.p1{background:rgba(249,111,33,.18)}
+.pl-t{font-family:var(--fd);font-size:10px;font-weight:700;color:var(--w)}
+.pl-s{font-size:9px;opacity:.75;display:block;margin-top:3px}
+.pyr-right{display:flex;flex-direction:column;gap:12px}
+.pi{padding:15px 18px;border-radius:10px;border-left:3px solid;transition:background .3s}
+.pi:hover{background:rgba(249,111,33,.05)}
+.pi-t{font-family:var(--fd);font-size:12px;font-weight:700;margin-bottom:4px}
+.pi-d{font-size:12px;color:var(--w55);line-height:1.5}
+
+/* zones */
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.zc{padding:26px 22px;border-radius:14px;border:1px solid var(--w08);transition:transform .3s,border-color .3s}
+.zc:hover{transform:translateY(-3px)}
+.zc.hi{border-color:rgba(249,111,33,.5);background:rgba(249,111,33,.05)}
+.ze{font-size:26px;margin-bottom:12px}
+.zn{font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:8px}
+.zn.oc{color:var(--o)}
+.za-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.za{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.04em}
+.ah{background:rgba(249,111,33,.2);color:var(--o)}
+.al{background:var(--w08);color:var(--w55)}
+.zd{font-size:13px;color:var(--w55);line-height:1.55}
+.ed-cite{margin-top:32px;padding:28px 32px;background:var(--og);border-left:3px solid var(--o);border-radius:0 12px 12px 0}
+.ed-cite-q{font-family:var(--fd);font-size:15px;font-weight:600;line-height:1.5;margin-bottom:10px}
+.ed-cite-a{font-size:12px;color:var(--o)}
+
+/* ─── GAME THEORY ─── */
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px;align-items:start}
+.game-table-wrap{overflow:hidden;border-radius:14px;border:1px solid var(--w08)}
+.gt-h{display:grid;grid-template-columns:1.5fr 1.5fr 1fr;background:rgba(249,111,33,.08);border-bottom:1px solid rgba(249,111,33,.2)}
+.gt-h div{padding:12px 18px;font-family:var(--fd);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.gt-r{display:grid;grid-template-columns:1.5fr 1.5fr 1fr;border-bottom:1px solid var(--w08)}
+.gt-r:last-child{border:none}
+.gt-r div{padding:16px 18px;font-size:13px;color:var(--w88);line-height:1.5;border-right:1px solid var(--w08)}
+.gt-r div:last-child{border:none;color:var(--o);font-weight:700;font-family:var(--fd);font-size:12px}
+.gt-r.best{background:rgba(249,111,33,.05)}
+.gt-r.worst{background:rgba(255,80,80,.04)}
+.tft-box{padding:28px 32px;background:var(--g1);border-radius:14px;border:1px solid var(--w08)}
+.tft-t{font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:14px;color:var(--o)}
+.tft-steps{display:flex;flex-direction:column;gap:12px}
+.tft-step{display:flex;gap:14px;align-items:flex-start;font-size:13px;color:var(--w88);line-height:1.55}
+.tft-n{width:26px;height:26px;border-radius:50%;background:var(--od);border:1px solid rgba(249,111,33,.3);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:11px;font-weight:700;color:var(--o);flex-shrink:0}
+.bank-insight{margin-top:32px;padding:28px 32px;background:var(--og);border:1px solid rgba(249,111,33,.25);border-radius:14px}
+.bi-t{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--o);margin-bottom:10px}
+.bi-d{font-size:14px;color:var(--w88);line-height:1.7}
+
+/* ─── FEEDBACK ─── */
+.fb-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px;align-items:start}
+.fb-card{padding:32px 28px;background:var(--bk);border-radius:16px;border:1px solid var(--w08);transition:border-color .3s,transform .3s}
+.fb-card:hover{border-color:rgba(249,111,33,.3);transform:translateY(-4px)}
+.fb-ico{font-size:30px;margin-bottom:18px}
+.fb-t{font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:12px}
+.fb-d{font-size:14px;color:var(--w55);line-height:1.7}
+.fb-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.fb-li{font-size:13px;color:var(--w88);padding-left:16px;position:relative;line-height:1.55}
+.fb-li::before{content:'→';color:var(--o);position:absolute;left:0}
+.fb-stat{margin-top:14px;padding:12px 16px;background:rgba(249,111,33,.07);border-radius:8px;border-left:2px solid rgba(249,111,33,.4)}
+.fb-stat-n{font-family:var(--fd);font-size:22px;font-weight:900;color:var(--o);margin-bottom:3px}
+.fb-stat-d{font-size:11px;color:var(--w55);line-height:1.4}
+.fb-stat-s{font-size:9px;color:var(--w55);font-style:italic;margin-top:4px}
+.ctrl-tbl{margin-top:40px;border-radius:16px;border:1px solid var(--w08);overflow:hidden}
+.ct-h{display:grid;grid-template-columns:1fr 1fr}
+.ct-hc{padding:18px 26px;background:rgba(249,111,33,.08);border-bottom:1px solid rgba(249,111,33,.2)}
+.ct-hc span{font-family:var(--fd);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--o)}
+.ct-r{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--w08)}
+.ct-r:last-child{border:none}
+.ct-c{padding:16px 26px;font-size:14px;line-height:1.55;border-right:1px solid var(--w08)}
+.ct-c:last-child{border:none}
+.ct-bad{color:rgba(255,110,110,.8)}
+.ct-good{color:rgba(100,210,140,.9)}
+
+/* ─── ECONOMY & CULTURE ─── */
+.econ-hero{margin-top:52px;padding:56px;background:linear-gradient(135deg,rgba(249,111,33,.07),rgba(249,111,33,.03));border:1px solid rgba(249,111,33,.2);border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.econ-big{font-family:var(--fd);font-size:clamp(56px,8vw,100px);font-weight:900;color:var(--o);line-height:.9;letter-spacing:-.05em}
+.econ-lbl{font-size:15px;color:var(--w88);margin-top:14px;line-height:1.55}
+.econ-s{font-size:11px;color:var(--w55);font-style:italic;margin-top:10px}
+.econ-col{display:flex;flex-direction:column;gap:16px}
+.es{padding:18px 22px;background:var(--g1);border-radius:12px;border:1px solid var(--w08)}
+.es-n{font-family:var(--fd);font-size:26px;font-weight:900;color:var(--o);margin-bottom:5px}
+.es-d{font-size:13px;color:var(--w55);line-height:1.5}
+.drucker{margin-top:52px;text-align:center;padding:60px 40px;background:var(--g1);border-radius:24px;border:1px solid var(--w08);position:relative;overflow:hidden}
+.drucker::before{content:'❝';position:absolute;top:-30px;left:30px;font-size:180px;color:var(--w04);line-height:1;font-family:Georgia,serif}
+.drucker-q{font-family:var(--fd);font-size:clamp(22px,3.2vw,40px);font-weight:700;line-height:1.25;position:relative;z-index:1;margin-bottom:20px}
+.drucker-q em{color:var(--o);font-style:normal}
+.drucker-a{font-size:13px;color:var(--o);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+.culture-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.cul-c{padding:28px 24px;background:var(--bk);border-radius:14px;border:1px solid var(--w08);transition:border-color .3s,transform .3s}
+.cul-c:hover{border-color:rgba(249,111,33,.3);transform:translateY(-4px)}
+.cul-ico{width:40px;height:40px;border-radius:10px;background:var(--od);border:1px solid rgba(249,111,33,.2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px}
+.cul-t{font-family:var(--fd);font-size:13px;font-weight:700;margin-bottom:8px}
+.cul-d{font-size:13px;color:var(--w55);line-height:1.6}
+.cul-f{margin-top:10px;font-size:10px;color:var(--o);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.lvls-tbl{margin-top:40px;border-radius:16px;border:1px solid var(--w08);overflow:hidden}
+.lvl-h{display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(249,111,33,.08);border-bottom:1px solid rgba(249,111,33,.2)}
+.lvl-h div{padding:12px 20px;font-family:var(--fd);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.lvl-r{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--w08)}
+.lvl-r:last-child{border:none}
+.lvl-r div{padding:16px 20px;font-size:13px;color:var(--w88);line-height:1.55;border-right:1px solid var(--w08)}
+.lvl-r div:last-child{border:none}
+.lvl-r div:first-child{font-weight:700;color:var(--w)}
+
+/* ─── ACTION ─── */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.step{padding:36px 28px;background:var(--g1);border-radius:20px;border:1px solid var(--w08);position:relative;overflow:hidden;transition:transform .3s}
+.step:hover{transform:translateY(-4px)}
+.step-n{font-family:var(--fd);font-size:72px;font-weight:900;color:var(--o);line-height:.85;margin-bottom:22px;opacity:.2}
+.step-t{font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:16px}
+.step-items{display:flex;flex-direction:column;gap:10px}
+.si{font-size:13px;color:var(--w88);line-height:1.55;padding-left:16px;position:relative}
+.si::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--o)}
+.diag-card{margin-top:40px;padding:40px 44px;background:var(--bk);border-radius:20px;border:1px solid var(--w08)}
+.diag-t{font-family:var(--fd);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);margin-bottom:28px}
+.diag-qs{display:flex;flex-direction:column;gap:0}
+.diag-q{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid var(--w08);font-size:15px;color:var(--w88);line-height:1.6}
+.diag-q:last-child{border:none}
+.diag-n{font-family:var(--fd);font-size:24px;font-weight:900;color:var(--o);flex-shrink:0;width:32px;opacity:.5}
+
+/* theses */
+.theses{margin-top:52px;padding:48px;background:var(--g1);border-radius:20px;border:1px solid var(--w08)}
+.th-t{font-family:var(--fd);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);margin-bottom:28px}
+.th-l{display:flex;flex-direction:column;gap:0}
+.th{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--w08);font-size:15px;color:var(--w88);line-height:1.6}
+.th:last-child{border:none;padding-bottom:0}
+.th-ico{width:28px;height:28px;border-radius:8px;background:var(--od);border:1px solid rgba(249,111,33,.2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
+
+/* ─── FINAL ─── */
+#final{min-height:80vh;display:flex;align-items:center;padding:100px var(--sd);position:relative;z-index:1}
+.fin-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(249,111,33,.07),transparent)}
+.fin-inner{max-width:var(--mw);margin:0 auto;text-align:center;position:relative;z-index:2}
+.fin-title{font-family:var(--fd);font-size:clamp(50px,8vw,104px);font-weight:900;line-height:.95;letter-spacing:-.04em;margin-bottom:36px}
+.fin-title .ac{color:var(--o);display:block}
+.fin-sub{font-size:19px;color:var(--w55);max-width:580px;margin:0 auto 52px;line-height:1.65}
+.fin-cta{display:inline-flex;align-items:center;gap:12px;padding:18px 40px;background:var(--o);border-radius:50px;font-family:var(--fd);font-size:14px;font-weight:700;color:var(--w);cursor:pointer;border:none;transition:transform .2s,box-shadow .2s;letter-spacing:.04em}
+.fin-cta:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(249,111,33,.45)}
+.fin-cta-ghost{display:inline-flex;align-items:center;gap:12px;padding:18px 40px;border:1px solid var(--w15);border-radius:50px;font-family:var(--fd);font-size:14px;font-weight:700;color:var(--w88);cursor:pointer;background:transparent;transition:all .2s;letter-spacing:.04em;margin-left:14px}
+.fin-cta-ghost:hover{border-color:var(--o);color:var(--o)}
+.fin-tag{margin-top:64px;font-size:12px;color:var(--w55);letter-spacing:.08em}
+
+/* responsive */
+@media(max-width:960px){
+  :root{--sd:28px}
+  .c-inner,.two,.pyramid-wrap,.game-grid,.fb-cols,.econ-hero{grid-template-columns:1fr}
+  .c-right,.c-right+*{display:none}
+  .def-cards,.crisis-g,.culture-g,.steps3,.comma-grid{grid-template-columns:1fr 1fr}
+  .zones,.ru-grid,.appr-head,.appr-row{grid-template-columns:1fr}
+  .appr-head div:not(:first-child),.appr-row div:not(:first-child){display:none}
+  .econ-hero{padding:32px}
+}
+@media(max-width:600px){
+  .def-cards,.crisis-g,.culture-g,.steps3,.comma-grid,.stats3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<!-- NAV DOTS -->
+<nav class="nav" id="navdots">
+  <div class="nd act" onclick="go('cover')"></div>
+  <div class="nd" onclick="go('intro')"></div>
+  <div class="nd" onclick="go('definition')"></div>
+  <div class="nd" onclick="go('crisis')"></div>
+  <div class="nd" onclick="go('models')"></div>
+  <div class="nd" onclick="go('gametheory')"></div>
+  <div class="nd" onclick="go('feedback')"></div>
+  <div class="nd" onclick="go('economy')"></div>
+  <div class="nd" onclick="go('culture')"></div>
+  <div class="nd" onclick="go('action')"></div>
+  <div class="nd" onclick="go('final')"></div>
+</nav>
+
+<!-- ══════════ COVER ══════════ -->
+<section id="cover">
+  <div class="c-orb c-orb1"></div>
+  <div class="c-orb c-orb2"></div>
+  <div class="c-grid"></div>
+  <div class="c-inner">
+    <div>
+      <div class="c-eye reveal">Вебинар · HR & L&D · Корпоративная культура банка</div>
+      <h1 class="c-title reveal d1">СИЛА<span class="ac">В ДОВЕРИИ</span></h1>
+      <p class="c-desc reveal d2">От академического определения до конкретных инструментов — всё, что нужно знать о доверии внутри команды.</p>
+      <div class="c-tags reveal d3">
+        <span class="c-tag hi">1,5–2 часа</span>
+        <span class="c-tag">Сотрудники банка</span>
+        <span class="c-tag">Теория + практика</span>
+        <span class="c-tag">Интерактив</span>
+      </div>
+    </div>
+    <div class="c-right reveal d2">
+      <div class="c-kpi">
+        <div class="c-kpi-label">Доверяют работодателю полностью · Россия, 2024</div>
+        <div class="c-kpi-val counting" data-target="19" data-suf="%">0%</div>
+        <div class="c-kpi-desc">Работа.ру, 3500+ респондентов, октябрь 2024</div>
+        <div class="c-kpi-bar"><div class="c-kpi-fill" data-w="19"></div></div>
+      </div>
+      <div class="c-arrow">↓</div>
+      <div class="c-kpi">
+        <div class="c-kpi-label">Не доверяют менеджменту вообще · Россия, 2024</div>
+        <div class="c-kpi-val counting" data-target="33" data-suf="%">0%</div>
+        <div class="c-kpi-desc">Get experts, 1485 профессионалов, 2024</div>
+        <div class="c-kpi-bar"><div class="c-kpi-fill" data-w="33"></div></div>
+      </div>
+      <div class="c-arrow">↓</div>
+      <div class="c-kpi" style="border-color:rgba(249,111,33,.3);background:rgba(249,111,33,.06)">
+        <div class="c-kpi-label">Ежегодные потери российского бизнеса</div>
+        <div class="c-kpi-val" style="font-size:clamp(20px,2.5vw,34px)">8,7 трлн ₽</div>
+        <div class="c-kpi-desc">из-за разрыва между декларациями руководства и реальностью сотрудников</div>
+        <div class="c-kpi-desc" style="margin-top:6px;font-size:11px;color:var(--w55)">Школа управления СКОЛКОВО, 2024–2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="c-bot">
+    <div class="c-bot-brand">CENTER • GAME</div>
+    <div class="c-bot-meta"><span class="dot-live"></span>&nbsp;Серия вебинаров «Культура» · 2025–2026</div>
+  </div>
+  <div class="s-hint"><span>scroll</span><div class="s-line"></div></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ INTRO ══════════ -->
+<section id="intro" class="sec sec-dark">
+  <div class="inner wrap">
+    <div class="lbl reveal">Вводная часть</div>
+    <h2 class="sh reveal d1">«Доверять нельзя <em>проверять»</em></h2>
+    <p class="sub reveal d2">Расставьте запятую сами. Четыре позиции — и у каждой своя логика. С чего начинается вебинар.</p>
+
+    <div class="comma-grid">
+      <div class="cg-card reveal">
+        <div class="cg-num">1</div>
+        <div class="cg-verdict">Абсолютное доверие</div>
+        <div class="cg-title">Доверять, не проверять</div>
+        <div class="cg-text">Я верю человеку безоговорочно — никакого контроля.</div>
+        <div class="cg-outcome">⚡ Риск: уязвимость. Работает только при глубоко сформированном доверии и высокой зрелости команды.</div>
+      </div>
+      <div class="cg-card reveal d1">
+        <div class="cg-num">2</div>
+        <div class="cg-verdict">Тотальный контроль</div>
+        <div class="cg-title">Не доверять, проверять</div>
+        <div class="cg-text">Проверяю всё и всех — доверия нет по умолчанию.</div>
+        <div class="cg-outcome">⚡ Риск: демотивация, микроменеджмент, высокие транзакционные издержки. Сигнал: «ты ненадёжен».</div>
+      </div>
+      <div class="cg-card reveal d2" style="border-color:rgba(249,111,33,.3);background:rgba(249,111,33,.04)">
+        <div class="cg-num">3</div>
+        <div class="cg-verdict" style="color:#6dda9a">Зрелое доверие ✓</div>
+        <div class="cg-title">Доверять, проверять</div>
+        <div class="cg-text">Я доверяю — и при этом не отключаю здравый смысл.</div>
+        <div class="cg-outcome" style="background:rgba(100,210,140,.08);border-color:rgba(100,210,140,.2);color:rgba(200,255,220,.9)">✅ Луман: «согласие на риск» — зрелое доверие. Контроль из заботы, а не из страха.</div>
+      </div>
+      <div class="cg-card reveal d3">
+        <div class="cg-num">4</div>
+        <div class="cg-verdict">Безразличие</div>
+        <div class="cg-title">Не доверять, не проверять</div>
+        <div class="cg-text">Пассивность. Ни доверия, ни вовлечённости.</div>
+        <div class="cg-outcome">⚡ Риск: апатия, распад командной культуры. Сотрудники выходят «отбывать», а не работать.</div>
+      </div>
+    </div>
+    <div class="comma-conclusion reveal d3">
+      <strong>Вывод вводной части:</strong> Правильный ответ — «Доверять, проверять». Но здесь кроется парадокс: если я проверяю — значит, не доверяю? Нет, если контроль идёт <em style="color:var(--o)">из заботы, а не из страха</em>. Именно это различие мы разберём на вебинаре.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ DEFINITION ══════════ -->
+<section id="definition" class="sec sec-black">
+  <div class="wrap">
+    <div class="lbl reveal">Часть I</div>
+    <h2 class="sh reveal d1">Что такое <em>доверие?</em></h2>
+    <p class="sub reveal d2">Три определения из разных дисциплин + уравнение, которое изменит ваш взгляд на отношения в команде.</p>
+
+    <div class="def-cards">
+      <div class="dc reveal">
+        <div class="dc-ico">🎯</div>
+        <div class="dc-t">Компетентность</div>
+        <div class="dc-tx">Верят ли мне как эксперту? Знаю ли я своё дело? «Я могу положиться на его оценку».</div>
+        <div class="dc-note">Сказал — сделал</div>
+      </div>
+      <div class="dc reveal d1">
+        <div class="dc-ico">⚖️</div>
+        <div class="dc-t">Надёжность</div>
+        <div class="dc-tx">Выполняю ли я обещания? Пунктуальность как маркер безопасности. Малые обещания формируют репутацию.</div>
+        <div class="dc-note">Сделал — вовремя</div>
+      </div>
+      <div class="dc reveal d2">
+        <div class="dc-ico">🤝</div>
+        <div class="dc-t">Открытость</div>
+        <div class="dc-tx">Чувствует ли коллега себя в безопасности рядом со мной? Готовность признавать ошибки и делиться сомнениями.</div>
+        <div class="dc-note">Честен о трудном</div>
+      </div>
+      <div class="dc warn reveal d3">
+        <div class="dc-ico">⚠️</div>
+        <div class="dc-t">Самоцентричность</div>
+        <div class="dc-tx">Насколько я думаю о себе, а не об общем деле? Ключевой знаменатель. Даже высокие три первых показателя — обнуляются.</div>
+        <div class="dc-note" style="color:rgba(249,111,33,.6)">В знаменателе — ×0</div>
+      </div>
+    </div>
+
+    <div class="eq-block reveal d2">
+      <div class="eq-lbl">Уравнение доверия · David Maister «The Trusted Advisor»</div>
+      <div class="eq-f">
+        <span>Доверие&nbsp;=&nbsp;</span>
+        <span class="frac">
+          <span class="fn">Компетентность &nbsp;+&nbsp; Надёжность &nbsp;+&nbsp; Открытость</span>
+          <span class="fd">Самоцентричность</span>
+        </span>
+      </div>
+      <div class="eq-note">Большинство прокачивают только компетентность — забывая, что самоцентричность в знаменателе обнуляет всё остальное.</div>
+    </div>
+
+    <div class="appr-table reveal d3" style="margin-top:52px">
+      <div class="appr-head">
+        <div>Подход</div><div>Автор</div><div>Суть для банка</div>
+      </div>
+      <div class="appr-row">
+        <div>Психологический:<br>базовое доверие</div>
+        <div>Эрик Эриксон</div>
+        <div>Фундаментальная установка личности — «мир безопасен» или «мир опасен». Определяет, как сотрудник воспринимает коллег по умолчанию.</div>
+      </div>
+      <div class="appr-row">
+        <div>Социологический:<br>социальный капитал</div>
+        <div>Роберт Патнэм</div>
+        <div>Доверие — «смазка» механизмов. Без него любой процесс дороже: нужны юристы, проверки, согласования. Patnam выделяет bonding (внутри отдела) и bridging (между департаментами).</div>
+      </div>
+      <div class="appr-row">
+        <div>Экономический:<br>рациональный выбор</div>
+        <div>Аксельрод · Такер</div>
+        <div>Доверие — стратегическое решение. В долгосрочной игре стратегия «начинай с доверия» побеждает все агрессивные. Нобелевский лауреат Кеннет Эрроу: «Каждая коммерческая сделка содержит элемент доверия».</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ CRISIS ══════════ -->
+<section id="crisis" class="sec sec-dark">
+  <div class="wrap">
+    <div class="lbl reveal">Часть II · Актуальность</div>
+    <h2 class="sh reveal d1">Кризис доверия:<br><em>глобальный тренд</em></h2>
+    <p class="sub reveal d2">Доверие падает везде. Но именно это открывает окно возможностей — стать исключением.</p>
+
+    <div class="crisis-g">
+      <div class="cr-card reveal">
+        <div class="cr-flag">Gallup 2025</div>
+        <div class="cr-big counting" data-target="21" data-suf="%">0%</div>
+        <div class="cr-d">вовлечённость сотрудников по всему миру — второй спад за последние годы, сравнимый с локдауном 2020</div>
+        <div class="cr-s">Gallup State of the Global Workplace, 2025</div>
+      </div>
+      <div class="cr-card reveal d1">
+        <div class="cr-flag">Gallup 2026</div>
+        <div class="cr-big counting" data-target="20" data-suf="%">0%</div>
+        <div class="cr-d">сотрудников вовлечены в работу — потери мировой экономики составляют $10 трлн производительности</div>
+        <div class="cr-s">Gallup Global Report, 2026</div>
+      </div>
+      <div class="cr-card reveal d2">
+        <div class="cr-flag">Gallup — менеджеры</div>
+        <div class="cr-big counting" data-target="27" data-suf="%">0%</div>
+        <div class="cr-d">вовлечённость менеджеров — падение с 30%. Именно менеджеры определяют 70% вовлечённости команды</div>
+        <div class="cr-s">Gallup State of the Global Workplace, 2025</div>
+      </div>
+    </div>
+
+    <!-- Edelman strip -->
+    <div class="edelman-strip reveal d2">
+      <div>
+        <div class="lbl" style="margin-bottom:14px">Edelman Trust Barometer 2025</div>
+        <div style="font-family:var(--fd);font-size:13px;font-weight:700;margin-bottom:10px">33 000 респондентов · 28 стран</div>
+        <div style="font-size:14px;color:var(--w55);line-height:1.7">Зафиксировано рекордное падение доверия к работодателям: 78 → <strong style="color:var(--w)">75 баллов</strong>. Несмотря на падение, работодатель — всё ещё самый доверенный институт.</div>
+      </div>
+      <div class="stats2 stats3" style="margin-top:0">
+        <div class="sc">
+          <div class="sc-num">74</div>
+          <div class="sc-desc">балла доверия — коллеги. Самый высокий показатель среди всех субъектов</div>
+          <div class="sc-src">Edelman Trust Barometer, 2025</div>
+        </div>
+        <div class="sc">
+          <div class="sc-num">62%</div>
+          <div class="sc-desc">опрошенных считают, что их рабочее место под угрозой; 58% опасаются автоматизации</div>
+          <div class="sc-src">Edelman, 2025</div>
+        </div>
+        <div class="sc">
+          <div class="sc-num">56</div>
+          <div class="sc-desc">баллов — глобальный индекс доверия (нейтральная зона). Доверие как норма исчезает</div>
+          <div class="sc-src">Edelman, 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Russia block -->
+    <div class="ru-block reveal d3">
+      <div class="ru-h">
+        <div class="ru-flag"><div></div><div></div><div></div></div>
+        <div>
+          <div class="ru-title">Российский контекст · 2023–2025</div>
+          <div class="ru-note">Работа.ру · Get experts · СКОЛКОВО</div>
+        </div>
+      </div>
+      <div class="ru-grid">
+        <div class="sc">
+          <div class="sc-num">19%</div>
+          <div class="sc-desc">на 100% доверяют работодателю; 45% — склонны к доверию, но не безусловному</div>
+          <div class="sc-src">Работа.ру · октябрь 2024 · 3500+ респондентов</div>
+        </div>
+        <div class="sc">
+          <div class="sc-num">&lt;⅓</div>
+          <div class="sc-desc">профессионалов полностью доверяют своему руководству; 33% не доверяют менеджменту вообще</div>
+          <div class="sc-src">Get experts · 2024 · 1485 профессионалов</div>
+        </div>
+        <div class="sc">
+          <div class="sc-num">8,7 трлн</div>
+          <div class="sc-desc">рублей теряет российский бизнес ежегодно из-за разрыва слов и действий руководства</div>
+          <div class="sc-src">Школа управления СКОЛКОВО, 2024–2025</div>
+        </div>
+      </div>
+      <div style="margin-top:22px;padding:22px 26px;background:rgba(249,111,33,.07);border-radius:12px;border:1px solid rgba(249,111,33,.2)">
+        <div style="font-size:14px;color:var(--w88);line-height:1.7">
+          <strong style="color:var(--o)">56% работодателей</strong> признали в 2024 году: корпоративная культура становилась причиной увольнений. 
+          <strong style="color:var(--o)">70% проектов</strong> по внедрению корпоративных ценностей заканчиваются провалом — ценности декларируются, но не подкреплены поведением руководства.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ MODELS ══════════ -->
+<section id="models" class="sec sec-black">
+  <div class="wrap">
+    <div class="lbl reveal">Часть III · Фреймворки</div>
+    <h2 class="sh reveal d1">Модели, которые<br><em>объясняют всё</em></h2>
+
+    <!-- Lencioni -->
+    <div style="margin-top:52px">
+      <div class="lbl reveal" style="margin-bottom:14px">Фреймворк 1 — Ленсиони</div>
+      <h3 style="font-family:var(--fd);font-size:22px;font-weight:700;margin-bottom:12px" class="reveal d1">5 пороков команды: всё начинается с доверия</h3>
+      <p style="font-size:14px;color:var(--w55);max-width:680px;line-height:1.7;margin-bottom:0" class="reveal d2">Если не решить проблему на нижнем уровне — все верхние уровни «сыпятся», сколько бы KPI и регламентов вы ни вводили.</p>
+      <div class="pyramid-wrap">
+        <div>
+          <div class="pyr reveal">
+            <div class="pl p5"><div class="pl-t">⑤ БЕЗРАЗЛИЧИЕ К РЕЗУЛЬТАТУ<span class="pl-s">нет фокуса на общих целях</span></div></div>
+            <div class="pl p4"><div class="pl-t">④ УКЛОНЕНИЕ ОТ ОТВЕТСТВЕННОСТИ<span class="pl-s">нетребовательность друг к другу</span></div></div>
+            <div class="pl p3"><div class="pl-t">③ ОТСУТСТВИЕ ОБЯЗАТЕЛЬСТВ<span class="pl-s">нет коммитмента к решениям</span></div></div>
+            <div class="pl p2"><div class="pl-t">② СТРАХ КОНФЛИКТА<span class="pl-s">псевдогармония вместо дискуссии</span></div></div>
+            <div class="pl p1"><div class="pl-t">① ОТСУТСТВИЕ ДОВЕРИЯ — ФУНДАМЕНТ<span class="pl-s">люди скрывают слабости и ошибки</span></div></div>
+          </div>
+        </div>
+        <div class="pyr-right reveal d1">
+          <p style="font-size:14px;color:var(--w55);line-height:1.75;margin-bottom:18px">В командах с доверием люди не скрывают ошибок и слабостей, готовы обращаться за помощью. Это принципиально отличает высокоэффективные команды от формальных рабочих групп.</p>
+          <div class="pi" style="border-color:var(--o)"><div class="pi-t" style="color:var(--o)">① Нет доверия</div><div class="pi-d">Люди скрывают ошибки и слабости, боятся просить помощи. Команда — набор индивидов.</div></div>
+          <div class="pi" style="border-color:rgba(249,111,33,.7)"><div class="pi-t" style="color:rgba(249,111,33,.9)">② Страх конфликта</div><div class="pi-d">Псевдогармония: все «согласны», но на самом деле — замалчивают. Здорового спора нет.</div></div>
+          <div class="pi" style="border-color:rgba(249,111,33,.45)"><div class="pi-t" style="color:rgba(249,111,33,.65)">③ Нет обязательств</div><div class="pi-d">Без честного обсуждения — нет настоящих договорённостей. Решения на бумаге.</div></div>
+          <div class="pi" style="border-color:rgba(249,111,33,.28)"><div class="pi-t" style="color:rgba(249,111,33,.45)">④–⑤ Распад</div><div class="pi-d">Никто не требует результата. Личные цели важнее командных. Команда существует формально.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edmondson -->
+    <div style="margin-top:90px">
+      <div class="lbl reveal" style="margin-bottom:14px">Фреймворк 2 — Эдмондсон</div>
+      <h3 style="font-family:var(--fd);font-size:22px;font-weight:700;margin-bottom:18px" class="reveal d1">Психологическая безопасность · Harvard Business School</h3>
+      <div class="ed-cite reveal d2">
+        <div class="ed-cite-q">«Психологическая безопасность — это не просто свобода говорить. Это уверенность, что ты будешь услышан.»</div>
+        <div class="ed-cite-a">Эми Эдмондсон · Google Project Aristotle: предиктор #1 эффективности команд</div>
+      </div>
+      <div style="margin-top:28px;padding:22px 26px;background:var(--g1);border-radius:14px;border:1px solid var(--w08)" class="reveal d2">
+        <div style="font-family:var(--fd);font-size:13px;font-weight:700;color:var(--o);margin-bottom:10px">Парадокс Эдмондсон</div>
+        <div style="font-size:14px;color:var(--w88);line-height:1.75">Лучшие больничные команды сообщали <strong style="color:var(--o)">БОЛЬШЕ</strong> ошибок — не потому что ошибались чаще, а потому что могли об этом говорить. MIT: токсичная культура даёт текучку в <strong style="color:var(--o)">10 раз выше</strong>, чем здоровая.</div>
+      </div>
+      <div class="zones">
+        <div class="zc reveal"><div class="ze">😶</div><div class="zn">Апатия</div><div class="za-wrap"><span class="za al">Низкая безопасность</span><span class="za al">Низкая требовательность</span></div><div class="zd">Люди делают минимум. Стагнация. Никто не рискует.</div></div>
+        <div class="zc reveal d1"><div class="ze">😌</div><div class="zn">Комфорт</div><div class="za-wrap"><span class="za ah">Высокая безопасность</span><span class="za al">Низкая требовательность</span></div><div class="zd">Говорить можно обо всём — но зачем стараться? Самодовольство.</div></div>
+        <div class="zc reveal d2"><div class="ze">😰</div><div class="zn">Тревога</div><div class="za-wrap"><span class="za al">Низкая безопасность</span><span class="za ah">Высокая требовательность</span></div><div class="zd">Страх ошибки. Люди молчат о проблемах. Риски накапливаются.</div></div>
+        <div class="zc hi reveal d3"><div class="ze">🚀</div><div class="zn oc">★ Обучение и рост</div><div class="za-wrap"><span class="za ah">Высокая безопасность</span><span class="za ah">Высокая требовательность</span></div><div class="zd">Честная обратная связь, инновации, рост. Целевое состояние.</div></div>
+      </div>
+      <div style="margin-top:32px;padding:24px 28px;background:var(--g1);border-radius:14px;border:1px solid var(--w08)" class="reveal d3">
+        <div style="font-family:var(--fd);font-size:13px;font-weight:700;color:var(--o);margin-bottom:14px">Три действия лидера для психологической безопасности</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:12px;font-size:13px;color:var(--w88);line-height:1.55"><span style="color:var(--o);font-weight:700;min-width:20px">1.</span>Признавать собственную неопределённость — показывать, что ошибаться нормально</div>
+          <div style="display:flex;gap:12px;font-size:13px;color:var(--w88);line-height:1.55"><span style="color:var(--o);font-weight:700;min-width:20px">2.</span>Задавать вопросы, а не давать директивы</div>
+          <div style="display:flex;gap:12px;font-size:13px;color:var(--w88);line-height:1.55"><span style="color:var(--o);font-weight:700;min-width:20px">3.</span>Реагировать на голос сотрудников действием — не только слышать, но и отвечать</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ GAME THEORY ══════════ -->
+<section id="gametheory" class="sec sec-dark">
+  <div class="wrap">
+    <div class="lbl reveal">Часть IV · Теория игр</div>
+    <h2 class="sh reveal d1">Дилемма заключённого:<br><em>почему доверие выгодно</em></h2>
+    <p class="sub reveal d2">Роберт Аксельрод, 1979. Турнир из 200 раундов. Победила стратегия «начинай с доверия».</p>
+
+    <div class="game-grid">
+      <div>
+        <div style="font-family:var(--fd);font-size:13px;font-weight:700;color:var(--o);margin-bottom:18px" class="reveal">Матрица выплат · Альберт Такер</div>
+        <div class="game-table-wrap reveal d1">
+          <div class="gt-h"><div>Ситуация</div><div>Действие</div><div>Результат</div></div>
+          <div class="gt-r best"><div>Оба молчат</div><div>Сотрудничество</div><div>1–2 года каждому</div></div>
+          <div class="gt-r worst"><div>Оба сдают</div><div>Предательство</div><div>2–5 лет каждому</div></div>
+          <div class="gt-r"><div>Один молчит, другой сдаёт</div><div>Предательство одного</div><div>10 лет vs свобода</div></div>
+        </div>
+        <div class="bank-insight reveal d2">
+          <div class="bi-t">Инсайт для банка</div>
+          <div class="bi-d">В банке мы играем <strong style="color:var(--o)">повторяющуюся игру</strong> — мы работаем вместе годами. Стратегия «всё для себя» разрушает репутацию и доверие. «Не моя зона» — это стратегия предательства в командной игре.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tft-box reveal d1">
+          <div class="tft-t">Стратегия Tit for Tat · Аксельрод, 1979</div>
+          <div style="font-size:13px;color:var(--w55);margin-bottom:18px;line-height:1.6">Наиболее успешная стратегия в турнире из 200 раундов с 63 участниками. Победила все агрессивные стратегии в долгосрочной игре.</div>
+          <div class="tft-steps">
+            <div class="tft-step"><div class="tft-n">1</div>Начинай с доверия — первый ход всегда кооперативный</div>
+            <div class="tft-step"><div class="tft-n">2</div>Отвечай тем же, что получил — зеркалируй действия партнёра</div>
+            <div class="tft-step"><div class="tft-n">3</div>Прощай и возвращайся к сотрудничеству — не держи обиду вечно</div>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding:22px 26px;background:var(--bk);border-radius:12px;border:1px solid var(--w08)" class="reveal d2">
+          <div style="font-family:var(--fd);font-size:13px;font-weight:700;margin-bottom:10px">Применение: «Доверяй, но проверяй»</div>
+          <div style="font-size:13px;color:var(--w55);line-height:1.7">Луман называл зрелое доверие «согласием на риск» — готовностью брать на себя риск взаимодействия, сохраняя здравый смысл. Контроль из заботы — это Tit for Tat в действии.</div>
+        </div>
+        <div style="margin-top:18px;padding:18px 22px;background:rgba(249,111,33,.07);border:1px solid rgba(249,111,33,.2);border-radius:12px;font-size:13px;color:var(--w88);line-height:1.65" class="reveal d3">
+          <strong style="color:var(--o)">Вопрос для дискуссии:</strong> Можете ли вы вспомнить ситуацию, когда коллега «сыграл на себя» — и это подорвало доверие команды? Как долго восстанавливалось доверие?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ FEEDBACK ══════════ -->
+<section id="feedback" class="sec sec-black">
+  <div class="wrap">
+    <div class="lbl reveal">Часть V · Инструменты</div>
+    <h2 class="sh reveal d1">Практика:<br><em>эмпатия, фидбэк, прозрачность</em></h2>
+    <p class="sub reveal d2">Три рычага, которые можно начать использовать уже на следующей рабочей встрече.</p>
+
+    <div class="fb-cols">
+      <div>
+        <div class="fb-card reveal">
+          <div class="fb-ico">👂</div>
+          <div class="fb-t">Три уровня слушания</div>
+          <div class="fb-d">Эмпатия — третья переменная уравнения Майстера (Открытость). Без неё — доверия нет.</div>
+          <div class="fb-list">
+            <div class="fb-li">Уровень 1: слушаю слова → готовлю ответ</div>
+            <div class="fb-li">Уровень 2: слова + эмоции → понимаю контекст</div>
+            <div class="fb-li">Уровень 3: слова + эмоции + смысл → понимаю человека</div>
+          </div>
+          <div style="margin-top:14px;padding:12px 16px;background:rgba(249,111,33,.08);border-radius:8px;font-size:13px;color:var(--w88);border:1px solid rgba(249,111,33,.15)">
+            💡 <strong style="color:var(--o)">Задание:</strong> В следующей беседе — осознанно перейдите на уровень 3. Спросите: что стоит за этими словами?
+          </div>
+        </div>
+        <div class="fb-card reveal d2" style="margin-top:18px">
+          <div class="fb-ico">🔍</div>
+          <div class="fb-t">5 практик прозрачности</div>
+          <div class="fb-d">83% профессионалов считают важным, чтобы руководство держало их в курсе. Edelman 2025: доверие падает там, где люди не понимают логику решений.</div>
+          <div class="fb-list">
+            <div class="fb-li">Объяснять <strong style="color:var(--w)">«почему»</strong>, а не только «что»</div>
+            <div class="fb-li">Признавать <strong style="color:var(--w)">ошибки публично</strong> — не только достижения</div>
+            <div class="fb-li"><strong style="color:var(--w)">Делиться контекстом</strong> — давать понимание картины</div>
+            <div class="fb-li">Выполнять <strong style="color:var(--w)">малые обещания</strong> — они формируют репутацию</div>
+            <div class="fb-li">Говорить о <strong style="color:var(--w)">трудностях заранее</strong> — не замалчивать</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="fb-card reveal d1">
+          <div class="fb-ico">💬</div>
+          <div class="fb-t">Feedback Speed Dating</div>
+          <div class="fb-d">Формат быстрых парных разговоров (3–5 минут на пару). Снижает тревогу перед критикой, создаёт опыт безопасного диалога.</div>
+          <div class="fb-list">
+            <div class="fb-li">«Что в работе со мной помогает тебе работать лучше?»</div>
+            <div class="fb-li">«Что мне стоит сделать иначе для нашего сотрудничества?»</div>
+            <div class="fb-li">Ротация партнёров каждые 5 минут → сбор инсайтов в круг</div>
+          </div>
+          <div class="fb-stat">
+            <div class="fb-stat-n">+25%</div>
+            <div class="fb-stat-d">продуктивность команд, где регулярна культура обратной связи</div>
+            <div class="fb-stat-s">+20% вовлечённость · исследование культуры ОС, 2024</div>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding:22px 26px;background:var(--g1);border-radius:14px;border:1px solid var(--w08)" class="reveal d2">
+          <div style="font-family:var(--fd);font-size:12px;font-weight:700;color:var(--o);margin-bottom:14px;letter-spacing:.08em;text-transform:uppercase">Другие инструменты ОС</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:13px;color:var(--w88);padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:var(--o)">→</span>Встречи 1-1 (ежемесячно / ежеквартально)</div>
+            <div style="font-size:13px;color:var(--w88);padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:var(--o)">→</span>Командные ретроспективы</div>
+            <div style="font-size:13px;color:var(--w88);padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:var(--o)">→</span>Методология «360 градусов»</div>
+            <div style="font-size:13px;color:var(--w88);padding-left:16px;position:relative;line-height:1.5"><span style="position:absolute;left:0;color:var(--o)">→</span>Анонимные формы (особенно на старте)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:52px">
+      <div class="lbl reveal" style="margin-bottom:20px">Контроль из заботы vs из страха</div>
+      <div class="ctrl-tbl reveal d1">
+        <div class="ct-h">
+          <div class="ct-hc"><span>❌ Контроль из страха</span></div>
+          <div class="ct-hc"><span>✅ Контроль из заботы</span></div>
+        </div>
+        <div class="ct-r"><div class="ct-c ct-bad">«Я проверяю, потому что не доверяю»</div><div class="ct-c ct-good">«Я проверяю, потому что мне важен результат»</div></div>
+        <div class="ct-r"><div class="ct-c ct-bad">Сигнал: «ты ненадёжен»</div><div class="ct-c ct-good">Сигнал: «я инвестирую в тебя»</div></div>
+        <div class="ct-r"><div class="ct-c ct-bad">Демотивирует, унижает</div><div class="ct-c ct-good">Поддерживает и помогает расти</div></div>
+        <div class="ct-r"><div class="ct-c ct-bad">Создаёт тревогу и скрытность</div><div class="ct-c ct-good">Создаёт безопасность и открытость</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ ECONOMY ══════════ -->
+<section id="economy" class="sec sec-dark">
+  <div class="wrap">
+    <div class="lbl reveal">Часть VI · Экономика доверия</div>
+    <h2 class="sh reveal d1">Trust Economy:<br><em>доверие в цифрах</em></h2>
+    <p class="sub reveal d2">Фрэнсис Фукуяма: «Благополучие страны определяется одной культурной характеристикой — уровнем доверия в обществе».</p>
+
+    <div class="econ-hero reveal d1">
+      <div>
+        <div class="econ-big">$10<span style="font-size:0.5em">трлн</span></div>
+        <div class="econ-lbl">теряет мировая экономика ежегодно из-за низкой вовлечённости сотрудников — прямое следствие дефицита доверия</div>
+        <div class="econ-s">Gallup Global Report, 2026</div>
+      </div>
+      <div class="econ-col">
+        <div class="es"><div class="es-n">20–25%</div><div class="es-d">выше продуктивность компаний с высокой вовлечённостью (Gallup Q12)</div></div>
+        <div class="es"><div class="es-n">40%</div><div class="es-d">лучше удержание людей в компаниях с высоким доверием (Gallup)</div></div>
+        <div class="es"><div class="es-n">+22%</div><div class="es-d">вовлечённость в командах менеджеров, прошедших обучение — сохраняется через 9–18 месяцев (Gallup, 2025)</div></div>
+        <div style="padding:18px 22px;background:rgba(249,111,33,.09);border:1px solid rgba(249,111,33,.25);border-radius:12px">
+          <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:8px">Стивен Кови</div>
+          <div style="font-size:13px;color:var(--w88);line-height:1.6">«Налог на недоверие» — каждое решение дороже, медленнее, требует согласований. «Дивиденд доверия» — скорость и лёгкость без страховочных механизмов.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats3 reveal d2" style="margin-top:32px">
+      <div class="sc">
+        <div class="sc-num">29%</div>
+        <div class="sc-desc">клиенты готовы платить больше за доверие к бренду — в отдельных отраслях</div>
+        <div class="sc-src">Trust Economy Research, 2024</div>
+      </div>
+      <div class="sc">
+        <div class="sc-num">26%</div>
+        <div class="sc-desc">сотрудников получают адекватное признание достижений — прямо влияет на мотивацию</div>
+        <div class="sc-src">Gallup, 2025</div>
+      </div>
+      <div class="sc">
+        <div class="sc-num">70%</div>
+        <div class="sc-desc">вовлечённости команды определяется поведением непосредственного руководителя</div>
+        <div class="sc-src">Gallup State of the Global Workplace, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ CULTURE ══════════ -->
+<section id="culture" class="sec sec-black">
+  <div class="wrap">
+    <div class="lbl reveal">Часть VII · Культура банка</div>
+    <h2 class="sh reveal d1">Доверие и<br><em>корпоративная культура</em></h2>
+
+    <div class="drucker reveal d1">
+      <div class="drucker-q">«Культура <em>съедает стратегию</em><br>на завтрак»</div>
+      <div class="drucker-a">— Питер Друкер</div>
+    </div>
+
+    <div style="margin-top:40px;padding:32px 36px;background:var(--g1);border-radius:16px;border:1px solid var(--w08)" class="reveal d2">
+      <div style="font-size:15px;color:var(--w88);line-height:1.8">Можно написать прекрасные ценности на стенах — «Командная работа», «Открытость», «Взаимоподдержка». Но если в реальности за признание ошибки <strong style="color:var(--o)">наказывают</strong>, а за соперничество с коллегой — <strong style="color:var(--o)">поощряют</strong>, культура «съест» любые ценности.</div>
+    </div>
+
+    <!-- 3 уровня доверия -->
+    <div style="margin-top:52px">
+      <div class="lbl reveal" style="margin-bottom:18px">Три уровня доверия в банке</div>
+      <div class="lvls-tbl reveal d1">
+        <div class="lvl-h"><div>Уровень</div><div>Что включает</div><div>Как развивать</div></div>
+        <div class="lvl-r">
+          <div>Межличностное доверие</div>
+          <div>Доверие между коллегами одного отдела</div>
+          <div>Открытость, выполнение обещаний, эмпатическое слушание</div>
+        </div>
+        <div class="lvl-r">
+          <div>Командное доверие</div>
+          <div>Доверие внутри рабочей группы / проектной команды</div>
+          <div>Психологическая безопасность, культура обратной связи, общие ритуалы</div>
+        </div>
+        <div class="lvl-r">
+          <div>Организационное доверие</div>
+          <div>Доверие к руководству и банку как институту</div>
+          <div>Прозрачность решений, соответствие слов и действий, признание достижений</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="culture-g">
+      <div class="cul-c reveal"><div class="cul-ico">🔍</div><div class="cul-t">Прозрачность решений</div><div class="cul-d">Объяснять «почему», а не только «что». Аргументированность повышает доверие на порядок.</div><div class="cul-f">Регулярно</div></div>
+      <div class="cul-c reveal d1"><div class="cul-ico">✅</div><div class="cul-t">Малые обещания</div><div class="cul-d">Именно малые обещания формируют репутацию надёжности (Trust Equation). Сказал — сделал.</div><div class="cul-f">Всегда</div></div>
+      <div class="cul-c reveal d2"><div class="cul-ico">💡</div><div class="cul-t">Ошибки публично</div><div class="cul-d">Не наказывать за признание. Руководитель, признающий ошибки — даёт сигнал безопасности всей команде.</div><div class="cul-f">При каждом случае</div></div>
+      <div class="cul-c reveal d3"><div class="cul-ico">🎤</div><div class="cul-t">Уязвимость лидера</div><div class="cul-d">«Я не знаю, давайте разберёмся вместе» — это не слабость. Это инвайт для команды говорить честно.</div><div class="cul-f">Регулярно</div></div>
+      <div class="cul-c reveal d4"><div class="cul-ico">🌟</div><div class="cul-t">Публичное признание</div><div class="cul-d">Только 26% сотрудников получают адекватное признание. Назвать вслух = закрепить культуру.</div><div class="cul-f">Еженедельно</div></div>
+      <div class="cul-c reveal d5"><div class="cul-ico">🤝</div><div class="cul-t">Поощрять несогласие</div><div class="cul-d">Ленсиони: страх конфликта = порок #2. Здоровый конфликт идей — признак высокого доверия.</div><div class="cul-f">Постоянно</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ ACTION ══════════ -->
+<section id="action" class="sec sec-dark">
+  <div class="wrap">
+    <div class="lbl reveal">Последующая работа</div>
+    <h2 class="sh reveal d1">Ваш план<br><em>на 3 месяца</em></h2>
+
+    <div class="steps3">
+      <div class="step reveal">
+        <div class="step-n">01</div>
+        <div class="step-t">Диагностика доверия</div>
+        <div class="step-items">
+          <div class="si">Могу ли я признать ошибку перед коллегами без страха?</div>
+          <div class="si">Обращаюсь ли я за помощью — или «тяну» в одиночку?</div>
+          <div class="si">Выполняю ли я обещания в срок?</div>
+          <div class="si">Сосредоточен ли я на интересах команды, а не только на своих KPI?</div>
+          <div class="si">Чувствуют ли коллеги, что я их слышу?</div>
+        </div>
+        <div style="margin-top:18px;padding:12px 16px;background:rgba(249,111,33,.09);border-radius:8px;font-size:12px;color:var(--w88);border:1px solid rgba(249,111,33,.2)">Оцените каждый вопрос 1–5. Сумма = ваш текущий индекс доверия в команде.</div>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-n">02</div>
+        <div class="step-t">Один ритуал за 2 недели</div>
+        <div class="step-items">
+          <div class="si">Еженедельная встреча 15 мин на «открытый разговор» (без повестки)</div>
+          <div class="si">Начинать совещание с вопроса «Как у вас дела? Что мешает?»</div>
+          <div class="si">Каждое решение — с объяснением «почему»</div>
+          <div class="si">Feedback Speed Dating раз в квартал</div>
+          <div class="si">Публичное признание ошибок руководителем — сигнал безопасности</div>
+        </div>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-n">03</div>
+        <div class="step-t">Письмо себе</div>
+        <div class="step-items">
+          <div class="si">Три конкретных изменения в поведении</div>
+          <div class="si">Правила, ритуалы или форматы для внедрения в подразделении</div>
+          <div class="si">Записать — значит взять обязательство (Trust Equation: надёжность)</div>
+          <div class="si">Договоримся: проверим через 3 месяца</div>
+        </div>
+        <div style="margin-top:18px;padding:14px 18px;background:rgba(249,111,33,.09);border-radius:8px;font-size:12px;color:var(--w88);border:1px solid rgba(249,111,33,.2)">💡 Доверие строится по одному кирпичу — по одному выполненному обещанию.</div>
+      </div>
+    </div>
+
+    <div class="diag-card reveal d2">
+      <div class="diag-t">5 вопросов — итоговая диагностика</div>
+      <div class="diag-qs">
+        <div class="diag-q"><div class="diag-n">1</div><div>Могу ли я признать ошибку перед коллегами — не боясь последствий?</div></div>
+        <div class="diag-q"><div class="diag-n">2</div><div>Обращаюсь ли я за помощью, когда она нужна — или «тяну» в одиночку?</div></div>
+        <div class="diag-q"><div class="diag-n">3</div><div>Выполняю ли я обещания в срок? Насколько моя «Надёжность» по Майстеру высока?</div></div>
+        <div class="diag-q"><div class="diag-n">4</div><div>Насколько я сосредоточен на интересах команды, а не только на своих KPI?</div></div>
+        <div class="diag-q"><div class="diag-n">5</div><div>Чувствуют ли мои коллеги, что я их слышу — не только на уровне слов, но и смысла?</div></div>
+      </div>
+    </div>
+
+    <div class="theses reveal d3">
+      <div class="th-t">5 итоговых тезисов вебинара</div>
+      <div class="th-l">
+        <div class="th"><div class="th-ico">💰</div><div><strong style="color:var(--w)">Доверие — не мягкий навык, а экономическая реальность.</strong> Низкое доверие = высокие транзакционные издержки. Банк, в котором люди доверяют друг другу, работает быстрее и дешевле.</div></div>
+        <div class="th"><div class="th-ico">🏗️</div><div><strong style="color:var(--w)">Пирамида Ленсиони не даст соврать:</strong> всё начинается с доверия. Нет доверия — нет команды. Есть группа людей, которые выходят на работу.</div></div>
+        <div class="th"><div class="th-ico">🧠</div><div><strong style="color:var(--w)">Психологическая безопасность — условие роста.</strong> Только там, где люди не боятся ошибаться, они учатся быстро. Google Project Aristotle: предиктор #1.</div></div>
+        <div class="th"><div class="th-ico">⏳</div><div><strong style="color:var(--w)">Доверие строится медленно, а разрушается мгновенно.</strong> Каждое нарушение обещания, каждое замалчивание — кирпич, изъятый из фундамента.</div></div>
+        <div class="th"><div class="th-ico">🌱</div><div><strong style="color:var(--w)">Культура либо строит доверие, либо разрушает его.</strong> Ваши действия — это сигналы. Люди смотрят не на слова, а на поступки.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════ FINAL ══════════ -->
+<section id="final">
+  <div class="fin-bg"></div>
+  <div class="fin-inner">
+    <div class="fin-title reveal">
+      ДОВЕРИЕ —
+      <span class="ac">ЭТО ПРАКТИКА</span>
+    </div>
+    <p class="fin-sub reveal d1">Начните сегодня с одного действия: выполните одно обещание. Признайте одну ошибку. Спросите: «Как я могу тебе помочь?»</p>
+    <div class="reveal d2">
+      <button class="fin-cta" onclick="go('cover')">↑ Вернуться в начало</button>
+      <button class="fin-cta-ghost" onclick="go('action')">→ К домашнему заданию</button>
+    </div>
+    <div class="fin-tag reveal d3">CENTER • GAME · Вебинар «Сила в доверии» · 2025–2026<br>HR-блок и Отдел обучения и развития · Сотрудники банка<br><br>
+    Источники: Edelman Trust Barometer 2025 · Gallup 2025–2026 · Работа.ру 2024 · Get experts 2024 · СКОЛКОВО 2024–2025<br>
+    Maister «The Trusted Advisor» · Lencioni «Five Dysfunctions» · Edmondson, ASQ 1999 · Google Project Aristotle 2015 · Fukuyama «Trust»</div>
+  </div>
+</section>
+
+<script>
+/* PARTICLES */
+(function(){
+  const c=document.getElementById('cv'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function sz(){W=c.width=innerWidth;H=c.height=innerHeight}
+  sz();addEventListener('resize',sz);
+  for(let i=0;i<70;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.4,o:Math.random()*.35+.08});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(249,111,33,${p.o})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* REVEAL */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* NAV DOTS */
+const sids=['cover','intro','definition','crisis','models','gametheory','feedback','economy','culture','action','final'];
+const dots=document.querySelectorAll('.nd');
+function upDots(){
+  const sy=scrollY+innerHeight*.38;
+  sids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(sy>=el.offsetTop&&sy<el.offsetTop+el.offsetHeight){
+      dots.forEach(d=>d.classList.remove('act'));
+      if(dots[i])dots[i].classList.add('act');
+    }
+  });
+}
+addEventListener('scroll',upDots,{passive:true});
+upDots();
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+/* COUNTERS */
+function runCount(el){
+  const tgt=parseInt(el.dataset.target),suf=el.dataset.suf||'';
+  let cur=0;const step=tgt/(2000/16);
+  (function up(){cur=Math.min(cur+step,tgt);el.textContent=Math.round(cur)+suf;if(cur<tgt)requestAnimationFrame(up);})();
+}
+const cobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){runCount(e.target);cobs.unobserve(e.target);}})},{threshold:.5});
+document.querySelectorAll('.counting').forEach(el=>cobs.observe(el));
+
+/* KPI BARS */
+const bobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.c-kpi-fill').forEach(b=>{setTimeout(()=>{b.style.width=b.dataset.w+'%'},400)});bobs.unobserve(e.target);}})},{threshold:.4});
+const cov=document.getElementById('cover');if(cov)bobs.observe(cov);
+addEventListener('load',()=>{document.querySelectorAll('.c-kpi-fill').forEach(b=>{setTimeout(()=>{b.style.width=b.dataset.w+'%'},900)})});
+</script>
+</body>
+</html>
